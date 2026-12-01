@@ -10,10 +10,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
+      - name: Unzip latest project
         run: |
+          ZIP=$(ls tradingai_v*.zip 2>/dev/null | sort -V | tail -1)
+          if [ -z "$ZIP" ]; then ZIP=project.zip; fi
+          echo "Using $ZIP"
           mkdir -p src_project
-          unzip -o project.zip -d src_project
+          unzip -o "$ZIP" -d src_project
 
       - uses: actions/setup-java@v4
         with:
